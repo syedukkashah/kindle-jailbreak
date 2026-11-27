@@ -29,9 +29,9 @@ stray="$(find "$DST" -maxdepth 1 \( -iname '*.bin' -o -iname 'update.bin.tmp.par
 
 if [ "${1:-}" = "--eject" ]; then
   # The first Shell eject sometimes doesn't take; retry up to 3 times.
-  for try in 1 2 3; do
+  for _ in 1 2 3; do
     powershell.exe -NoProfile -Command '(New-Object -ComObject Shell.Application).Namespace(17).ParseName("E:").InvokeVerb("Eject")'
-    for i in $(seq 1 10); do mounted || break; sleep 0.5; done
+    for _ in $(seq 1 10); do mounted || break; sleep 0.5; done
     mounted || break
   done
   if mounted; then

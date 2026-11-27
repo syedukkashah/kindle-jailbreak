@@ -33,9 +33,9 @@ done
 echo "OK: KOReader copied and verified ($(date +%T)). Extensions now: $(ls "$DST/extensions" | tr '\n' ' ')"
 
 if [ "${1:-}" = "--eject" ]; then
-  for try in 1 2 3; do
+  for _ in 1 2 3; do
     powershell.exe -NoProfile -Command '(New-Object -ComObject Shell.Application).Namespace(17).ParseName("E:").InvokeVerb("Eject")'
-    for i in $(seq 1 10); do mounted || break; sleep 0.5; done
+    for _ in $(seq 1 10); do mounted || break; sleep 0.5; done
     mounted || break
   done
   if mounted; then

@@ -50,7 +50,7 @@ esac
 mkdir -p "$OUT"
 # KCC wants full Windows paths.
 winpath() { cygpath -w "$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"; }
-before="$(mktemp)"; ls -1 "$OUT" > "$before"
+before="$(mktemp)"; find "$OUT" -mindepth 1 -maxdepth 1 -printf '%f\n' > "$before"
 rc=0
 for in in "${inputs[@]}"; do
   [ -e "$in" ] || { echo "ERROR: not found: $in"; rc=1; continue; }
@@ -59,7 +59,7 @@ for in in "${inputs[@]}"; do
   [ $dry -eq 1 ] && continue
   "${cmd[@]}" 2>&1 | tail -15; [ "${PIPESTATUS[0]}" -eq 0 ] || { echo "ERROR: KCC failed on $in"; rc=1; }
 done
-new="$(ls -1 "$OUT" | grep -vxF -f "$before")"; rm -f "$before"
+new="$(find "$OUT" -mindepth 1 -maxdepth 1 -printf '%f\n' | grep -vxF -f "$before")"; rm -f "$before"
 [ $dry -eq 1 ] && exit $rc
 [ -n "$new" ] || { echo "ERROR: KCC produced no new files in $OUT"; exit 1; }
 echo "New in $OUT:"; echo "$new" | sed 's/^/  /'
@@ -78,7 +78,7 @@ else
   ssh "$HOST" "mkdir -p '/mnt/us/$MDIR'" >/dev/null || { echo "ERROR: E: not mounted and ssh $HOST failed"; exit 1; }
   while IFS= read -r f; do
     scp -q "$OUT/$f" "$HOST:/mnt/us/$MDIR/" || { echo "ERROR: scp failed: $f"; rc=1; continue; }
-    l=$(stat -c %s "$OUT/$f"); r=$(ssh "$HOST" "stat -c %s '/mnt/us/$MDIR/$f'" 2>/dev/null | tail -1)
+    l=$(stat -c %s "$OUT/$f"); r=$(ssh -n "$HOST" "stat -c %s '/mnt/us/$MDIR/$f'" 2>/dev/null | tail -1)
     [ "$l" = "$r" ] && echo "pushed (SSH): $f" || { echo "ERROR: size mismatch: $f ($l vs $r)"; rc=1; }
   done <<< "$new"
 fi
