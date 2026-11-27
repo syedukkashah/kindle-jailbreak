@@ -14,7 +14,7 @@ DST="${KINDLE_ROOT:-/e}"
 WAIT="${WAIT:-240}"
 echo "Waiting up to ${WAIT}s for Kindle storage at $DST ..."
 mounted() { [ -d "$DST/documents" ]; }
-for i in $(seq 1 $((WAIT*4))); do mounted && break; sleep 0.25; done
+for _ in $(seq 1 $((WAIT*4))); do mounted && break; sleep 0.25; done
 mounted || { echo "ERROR: Kindle not mounted at E: after ${WAIT}s"; exit 1; }
 
 stray="$(find "$DST" -maxdepth 1 \( -iname '*.bin' -o -iname 'update.bin.tmp.partial' \) ! -iname 'Update_hotfix_languagebreak-*.bin')"

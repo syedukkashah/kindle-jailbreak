@@ -13,7 +13,7 @@ WAIT="${WAIT:-240}"
 echo "Waiting up to ${WAIT}s for Kindle storage at $DST ..."
 # Mounted = root is listable. Do NOT require documents/: right after Resell the volume is freshly wiped and empty.
 mounted() { ls -A "$DST" >/dev/null 2>&1; }
-for i in $(seq 1 $((WAIT*4))); do mounted && break; sleep 0.25; done
+for _ in $(seq 1 $((WAIT*4))); do mounted && break; sleep 0.25; done
 mounted || { echo "ERROR: Kindle not mounted at E: after ${WAIT}s"; exit 1; }
 
 cp -rf "$SRC/." "$DST/" || { echo "ERROR: copy failed"; exit 1; }
