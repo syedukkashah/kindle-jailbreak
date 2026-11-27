@@ -108,6 +108,9 @@ What actually happened, step by step. This becomes the guide for others.
     - Asks before jumping to the previous chapter. An RTL backward swipe on page 1 had silently opened "Prologue 16", which is the previous chapter in WeebCentral's order.
     - The Manga tab reopens the last chapter list.
     - Shows a "Library · N free" title.
+  - `photoframe` (2026-11-28): on the charger and idle for 2 min, cycles `/mnt/us/linkss/screensavers` full-screen (10 min per picture, full refresh, shuffled). Tap, power or unplug exits. Keeps the Kindle awake like KOReader's KeepAlive plugin (`PluginShare.pause_auto_suspend` + `lipc-set-prop com.lab126.powerd preventScreenSaver 1`) and resets both on exit. Plugging in while the Kindle is asleep doesn't wake it. Manual and auto start confirmed on the device; picture changes not yet watched.
+    - `tools/menu-hide.lua`'s override files replace the Tools list, so new plugins show up as "NEW: …" orphans. `photoframe` was added to the `tools` list in both `*_menu_order.lua` files.
+    - Under ZenOS the KOReader menu looks different: Tools is the advanced-settings tab, and ZenOS's app launcher lists plugins too.
 - A Books/Manga folder auto-sorter was tried and dropped: it skipped folders and .zip files, and ZenOS's own library works better. `storagebar` reverted the layout once.
 - Lessons:
   - Plugins initialise before FileManager's `file_chooser` exists. Detect the file manager with `ui.document == nil`.

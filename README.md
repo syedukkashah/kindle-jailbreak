@@ -13,7 +13,7 @@ Turning a 2015 Kindle Paperwhite 3 into a customised e-ink device: KOReader as t
 | Boot into KOReader | Upstart job that starts KOReader at boot, optionally with the stock framework stopped (frees ~100 MB RAM). Has an on/off marker file and a once-per-boot guard, so you can always get back to the stock UI | `kindle-root/etc/upstart/koreader-autostart.conf` |
 | Manga | KCC wrapper with presets for this screen (`manga`, `comic`, `webtoon`), split/rotate spreads, push over USB or SSH | `tools/manga.sh` |
 | Sleep screens | Prepares film stills for e-ink (exact resolution, 16-level dither, smart crop/fit/pad, captions) and validates them before they reach the device | `slideshow/prepare.py` |
-| KOReader plugins | `storagebar`: storage meter in the ZenOS status bar · `pagecounter`: tiny "Ch 12 · 45/312" in the corner, reads chapter numbers from the TOC or ComicInfo.xml · `rakuyomitweaks`: asks before jumping to the previous chapter, Manga tab reopens your last chapter list | `kindle-root/koreader/plugins/` |
+| KOReader plugins | `storagebar`: storage meter in the ZenOS status bar · `pagecounter`: tiny "Ch 12 · 45/312" in the corner, reads chapter numbers from the TOC or ComicInfo.xml · `rakuyomitweaks`: asks before jumping to the previous chapter, Manga tab reopens your last chapter list · `photoframe`: on the charger and idle for 2 min, cycles your stills full-screen (one every 10 min, tap to exit; Tools → Photo frame) | `kindle-root/koreader/plugins/` |
 | Menu tidy | Hides unused KOReader menu items through KOReader's own override files (undo = delete them) | `tools/menu-hide.lua` |
 | Install helpers | Copy staged LanguageBreak / KOReader to the mounted Kindle and verify | `tools/lb-copy.sh`, `tools/ko-copy.sh` |
 
