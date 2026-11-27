@@ -233,12 +233,12 @@ def main() -> int:
     if a.push:
         remote = "/mnt/us/linkss/screensavers"
         r = subprocess.run(["ssh", a.host, f"test -d {remote} && rm -f {remote}/*.png && echo ok"],
-                           capture_output=True, text=True)
+                           check=False, capture_output=True, text=True)
         if "ok" not in r.stdout:
             print(f"ERROR: {remote} missing on the Kindle (linkss not installed?) or ssh failed")
             return 1
         pngs = [str(p) for p in sorted(out.glob("*.png"))]
-        if subprocess.run(["scp", "-q", *pngs, f"{a.host}:{remote}/"]).returncode:
+        if subprocess.run(["scp", "-q", *pngs, f"{a.host}:{remote}/"], check=False).returncode:
             print("ERROR: scp failed")
             return 1
         print(f"pushed {len(pngs)} files to {remote}. KOReader picks them up at the next sleep; the stock (linkss) sleep screen needs an unplugged restart.")
