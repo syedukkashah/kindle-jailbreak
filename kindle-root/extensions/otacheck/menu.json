@@ -1,0 +1,16 @@
+{
+	"items": [
+	{
+		"name": "OTA check",
+		"priority": -997,
+		"items": [
+		{
+			"name": "Check OTA binaries",
+			"priority": 1,
+			"action": "bin/check.sh",
+			"exitmenu": true
+		}
+		]
+	}
+	]
+}

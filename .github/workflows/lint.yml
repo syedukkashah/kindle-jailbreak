@@ -1,0 +1,19 @@
+name: lint
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
+          shellcheck -S warning tools/*.sh kindle-root/extensions/*/bin/*.sh
+      - name: ruff
+        run: pipx run ruff check .
+      - name: luac syntax check
+        run: |
+          sudo apt-get install -y -qq luajit
+          for f in $(git ls-files '*.lua'); do luajit -bl "$f" > /dev/null || exit 1; done

@@ -1,0 +1,26 @@
+# Third-party downloads (link upstream instead of committing)
+vendor/
+
+# Personal data
+backups/
+media/
+.env
+*.secret
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
+
+# Generated
+slideshow/out/
+*.log
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Local agent settings
+CLAUDE.local.md
+.claude/
