@@ -37,6 +37,7 @@ python -I slideshow/prepare.py media/stills/src --push
 python -I slideshow/prepare.py --check media/stills/out
 
 # KOReader plugins: copy kindle-root/koreader/plugins/<name>.koplugin to /mnt/us/koreader/plugins/, restart KOReader
+# (or unzip kindle-root-*.zip from the latest release onto the Kindle's USB drive: plugins + OTA check only)
 
 # Hide menu items (runs on the Kindle, KOReader's luajit)
 cat tools/menu-hide.lua | ssh kindle-ko 'cd /mnt/us/koreader && ./luajit -'
